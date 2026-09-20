@@ -225,6 +225,11 @@ svg .en{font-family:var(--num)}
 .proof strong{color:#fff; font-weight:700}
 .roles{display:flex; flex-wrap:wrap; gap:7px; margin-top:18px}
 .roles span{font-size:12.2px; color:#C3CAF0; border:1px solid rgba(255,255,255,.24); padding:3px 10px; border-radius:99px}
+.proof p.proof-open{margin-top:22px; font-size:14px; color:#C3CAF0}
+.proof-link{display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:9px 16px; border-radius:6px; background:#fff; color:#1E1B4B; font-size:13.6px; font-weight:600; text-decoration:none}
+.proof-link:hover{background:#EEEEFC}
+.proof-link:focus-visible{outline:2px solid #fff; outline-offset:2px}
+@media print{.proof-link{border:1px solid #1E1B4B}}
 
 /* ---------- 스택 ---------- */
 .stack{border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--surface)}
@@ -470,7 +475,7 @@ footer.doc{margin-top:52px; border-top:1px solid var(--rule); padding:28px 46px 
     <div class="case">
       <div class="who">디지털마케팅 에이전시</div>
       <h4>AI 기반 업무 설계</h4>
-      <p>기획부터 제작까지 OO개 공정을 분석해 목적별 지침과 지식 구조를 설계했습니다. 개별 프롬프트를 쌓는 방식이 아니라 업무 단위로 팀원을 붙이는 방식으로 프로세스를 재구성했습니다.</p>
+      <p>기획부터 제작까지 전 공정을 업무 단위로 분석해 목적별 지침과 지식 구조를 설계했습니다. 개별 프롬프트를 쌓는 방식이 아니라 업무 단위로 팀원을 붙이는 방식으로 프로세스를 재구성했습니다.</p>
     </div>
     <div class="case">
       <div class="who">커머스 · 광고 소재</div>
@@ -485,7 +490,7 @@ footer.doc{margin-top:52px; border-top:1px solid var(--rule); padding:28px 46px 
     <div class="case">
       <div class="who">웹 에이전시</div>
       <h4>전사 AI 전환 설계</h4>
-      <p>직원 OO명 규모의 조직에서 기획 · 디자인 · 개발 OO개 공정을 분해하고, 그중 OO개 업무에 AI를 붙였습니다. 목적별 지침과 지식 체계를 설계하고 AI 전환 전략의 수립과 실행을 주도했습니다.</p>
+      <p>직원 120명 규모의 조직에서 기획 · 디자인 · 개발 전 공정을 업무 단위로 분해하고, 그중 AI로 넘길 업무를 가려 지침과 지식 체계를 설계했습니다. AI 전환 전략의 수립과 실행을 주도했습니다.</p>
     </div>
   </div>
 </section>
@@ -506,6 +511,8 @@ footer.doc{margin-top:52px; border-top:1px solid var(--rule); padding:28px 46px 
         <span>사업 분석</span><span>전략 설계</span><span>제안서 작성</span>
         <span>콘텐츠 제작</span><span>이미지 생성</span><span>재무 판독</span>
       </div>
+      <p class="proof-open">이 팀에서 일부 팀원을 무료로 공개하고, 그 팀원이 실제로 낸 결과물도 함께 열어두었습니다.</p>
+      <a class="proof-link" href="https://www.soloimpact.kr/cases" target="_blank" rel="noopener">공개한 팀원과 결과물 보기 <span aria-hidden="true">&#8599;</span></a>
     </div>
   </div>
 
