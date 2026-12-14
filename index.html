@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -294,6 +294,7 @@ footer.doc{margin-top:52px; border-top:1px solid var(--rule); padding:28px 46px 
 
 /* ---------- 인쇄 ---------- */
 @media print{
+  :root[data-theme="dark"]{color-scheme:light; --plane:#ECEEF4; --surface:#FFFFFF; --surface-2:#F6F7FB; --ink:#14161D; --ink-2:#4C5265; --ink-3:#858BA0; --rule:#DDE0EB; --rule-2:#EAECF4; --navy:#1B2559; --navy-2:#2B3878; --accent:#4338CA; --accent-2:#5B4FE0; --accent-wash:#EEEEFC; --violet:#7C6BF5}
   .rail,#tip{display:none!important}
   body{background:#fff; font-size:9.4pt; line-height:1.58}
   .shell{grid-template-columns:1fr}
@@ -328,6 +329,22 @@ footer.doc{margin-top:52px; border-top:1px solid var(--rule); padding:28px 46px 
   footer.doc{margin-top:20px; padding:16px 13mm 0; page-break-inside:avoid}
   @page{size:A4; margin:11mm 0}
 }
+
+/* ---------- 채널 배너 ---------- */
+.chan{margin-top:56px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px 36px; align-items:center;
+  padding:28px 32px; border-radius:12px; background:var(--accent-wash); border:1px solid var(--rule); border-left:4px solid var(--accent); text-decoration:none; color:inherit; transition:border-color .15s, box-shadow .15s}
+.chan:hover{box-shadow:var(--shadow); border-color:var(--accent)}
+.chan:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.chan .k{font-family:var(--num); font-size:10.5px; font-weight:600; letter-spacing:.2em; color:var(--accent); margin-bottom:8px}
+.chan h3{font-size:21px; color:var(--ink); text-wrap:wrap}
+.chan p{font-size:14px; color:var(--ink-2); line-height:1.72; margin-top:8px}
+.chan .go{display:inline-flex; align-items:center; gap:6px; padding:11px 18px; border-radius:6px; background:var(--accent); color:#fff; font-size:14px; font-weight:600; white-space:nowrap}
+:root[data-theme="dark"] .chan .go{color:#14161D}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chan .go{color:#14161D}}
+.chan:hover .go{background:var(--accent-2)}
+.rail-chan{text-decoration:none; text-align:center}
+@media (max-width:1080px){.chan{grid-template-columns:1fr; padding:24px 22px; margin-top:44px} .rail-chan{display:none}}
+@media print{.chan{margin-top:22px; padding:14px 18px; break-inside:avoid; page-break-inside:avoid} .chan h3{font-size:13pt} .chan p{font-size:9pt} .chan .go{background:none!important; color:var(--accent)!important; padding:0; border:none}}
 </style>
 </head>
 <body>
@@ -352,8 +369,8 @@ footer.doc{margin-top:52px; border-top:1px solid var(--rule); padding:28px 46px 
     <a href="#s9"><span class="n">09</span><span>경력</span></a>
   </nav>
   <div class="rail-foot">
-    <button class="btn" id="themeBtn" type="button">다크 모드</button>
     <button class="btn" onclick="window.print()" type="button">인쇄 · PDF 저장</button>
+    <a class="btn rail-chan" href="https://www.soloimpact.kr/" target="_blank" rel="noopener">AI 팀원 채널 soloimpact.kr &#8599;</a>
     <div>connect@pymcompany.com</div>
   </div>
 </aside>
@@ -582,6 +599,17 @@ footer.doc{margin-top:52px; border-top:1px solid var(--rule); padding:28px 46px 
   </div>
 </section>
 
+
+<!-- 채널 연결 배너 -->
+<a class="chan" href="https://www.soloimpact.kr/" target="_blank" rel="noopener">
+  <div>
+    <div class="k">SOLOIMPACT.KR</div>
+    <h3>설계한 AI 팀원을 직접 써 보세요</h3>
+    <p>범용 AI 팀원은 무료로 받아 바로 쓸 수 있고, 팀원이 실제로 낸 결과물과 회사 업무에 맞춘 자리 진단도 함께 열어두었습니다.</p>
+  </div>
+  <span class="go">soloimpact.kr 바로가기 <span aria-hidden="true">&#8599;</span></span>
+</a>
+
 </div><!-- /wrap -->
 
 <footer class="doc">
@@ -707,19 +735,6 @@ function bindTip(node,html){
   secs.forEach(x=>io.observe(x));
 })();
 
-/* ---------- 테마 ---------- */
-(function(){
-  const btn=document.getElementById('themeBtn'); if(!btn) return;
-  const mq=matchMedia('(prefers-color-scheme: dark)');
-  function cur(){return document.documentElement.getAttribute('data-theme') || (mq.matches?'dark':'light');}
-  function label(){btn.textContent = cur()==='dark' ? '라이트 모드' : '다크 모드';}
-  btn.addEventListener('click',()=>{
-    document.documentElement.setAttribute('data-theme', cur()==='dark'?'light':'dark');
-    label();
-  });
-  mq.addEventListener('change',label);
-  label();
-})();
 </script>
 </body>
 </html>
